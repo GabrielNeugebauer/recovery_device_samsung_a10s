@@ -46,11 +46,11 @@ jobs:
           cp -a device-tree ~/fox/device/samsung/a10s
           rm -rf ~/fox/device/samsung/a10s/.git ~/fox/device/samsung/a10s/.github
           cd ~/fox
-          set +u
+          set +eu
           source build/envsetup.sh
           source device/samsung/a10s/vendorsetup.sh
-          lunch twrp_a10s-eng
-          mka adbd recoveryimage
+          lunch twrp_a10s-eng || exit 1
+          mka adbd recoveryimage || exit 1
           ls -la out/target/product/a10s/
 
       - uses: actions/upload-artifact@v4
