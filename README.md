@@ -10,7 +10,7 @@
 
 `prebuilt/Image.gz` is built from
 [android_kernel_samsung_a10s](https://github.com/GabrielNeugebauer/android_kernel_samsung_a10s)
-branch `17.0`, commit `dfac7c12bb77`, `a10s_defconfig`, AOSP clang r383902 with LLVM binutils.
+branch `17.0`, commit `c9743be7d398`, `a10s_defconfig`, AOSP clang r383902 with LLVM binutils.
 
 `prebuilt/dtb.img` is the dt_table from the stock `A107MUBS6CWD3` boot image; its DTB matches the kernel's
 `mt6765.dtb`. `prebuilt/dtbo.img` is the stock dtbo.
