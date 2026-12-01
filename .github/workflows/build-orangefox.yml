@@ -53,6 +53,14 @@ jobs:
           mka adbd recoveryimage || exit 1
           ls -la out/target/product/a10s/
 
+      - name: Ramdisk size report
+        if: always()
+        run: |
+          cd ~/fox/out/target/product/a10s || exit 0
+          ls -la recovery.img ramdisk-recovery.img kernel 2>/dev/null || true
+          du -s --block-size=1K recovery/root/* 2>/dev/null | sort -rn | head -15
+          find recovery/root -type f -size +300k -printf '%s\t%P\n' | sort -rn | head -30
+
       - uses: actions/upload-artifact@v4
         with:
           name: orangefox-a10s
