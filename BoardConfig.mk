@@ -101,4 +101,10 @@ TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_LIBRESETPROP := true
 TW_EXCLUDE_APEX := true
-TW_INCLUDE_CRYPTO := false
+
+# Decryption: FBE v1 with the stock Trustonic keymaster 3.0 (see recovery/root/init.recovery.mt6762.rc)
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_USE_FSCRYPT_POLICY := 1
+# Keymaster binds keys to the OS version and patch level; report the installed system's
+TW_OVERRIDE_SYSTEM_PROPS := "ro.build.version.release;ro.build.version.security_patch;ro.build.version.sdk"

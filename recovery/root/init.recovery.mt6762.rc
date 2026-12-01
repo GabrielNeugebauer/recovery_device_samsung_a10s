@@ -14,6 +14,7 @@ on post-fs
 
 on boot
     start clear_reboot_mode
+    mkdir /tmp/mcRegistry 0770 root root
 
 # Samsung lk keeps a persistent reboot mode in the param partition. "reboot recovery"
 # sets it to recovery and nothing clears it, so every later boot would land here.
@@ -21,5 +22,31 @@ service clear_reboot_mode /system/bin/clear_reboot_mode.sh
     user root
     group root
     oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
+# FBE decryption: Trustonic TEE daemon, keymaster 3.0 and gatekeeper 1.0 from the stock
+# 32-bit vendor. Started by runatboot.sh after OrangeFox has set the installed system's
+# version and patch level, which the keymaster HAL reads once at start.
+service mobicore /vendor/bin/mcDriverDaemon --P1 /tmp/mcRegistry \
+        -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin \
+        -r /vendor/app/mcRegistry/05120000000000000000000000000000.drbin
+    setenv LD_LIBRARY_PATH /system/lib:/vendor/lib
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.keymaster-3-0 /vendor/bin/hw/android.hardware.keymaster@3.0-service.trustonic
+    setenv LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+    setenv LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw
+    user root
+    group root
     disabled
     seclabel u:r:recovery:s0
